@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The English Playground | Play • Learn • Explore</title>
+
+  <!-- Google Fonts: Fredoka (Headings/UI) & Nunito (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN for responsive grid & utility helpers -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & VISUAL IDENTITY
+       ========================================================================== */
+    :root {
+      --bg-sky: #EFF8FF;
+      --navy: #1B2A4A;
+      --navy-soft: #334770;
+      --yellow: #FFD166;
+      --pink: #FF70A6;
+      --mint: #06D6A0;
+      --lavender: #B388EB;
+      --turquoise: #4CC9F0;
+      --white: #FFFFFF;
+      --cream: #FFFDF7;
+      --shadow-solid: 0 6px 0 #1B2A4A;
+      --shadow-solid-sm: 0 4px 0 #1B2A4A;
+      --shadow-solid-lg: 0 8px 0 #1B2A4A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      color: var(--navy);
+      background-color: var(--bg-sky);
+      /* Subtle white graph-paper grid pattern over sky blue */
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.85) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.85) 2px, transparent 2px);
+      background-size: 36px 36px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-fredoka {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* ==========================================================================
+       2. TACTILE 3D CARTOON CARDS & BUTTONS
+       ========================================================================== */
+    .cartoon-card {
+      background: var(--white);
+      border: 3px solid var(--navy);
+      border-radius: 24px;
+      box-shadow: var(--shadow-solid);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .cartoon-card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 11px 0 var(--navy);
+    }
+
+    .cartoon-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      border: 3px solid var(--navy);
+      border-radius: 16px;
+      box-shadow: var(--shadow-solid-sm);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.15s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      user-select: none;
+    }
+
+    .cartoon-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--navy);
+      filter: brightness(1.03);
+    }
+
+    .cartoon-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--navy);
+    }
+
+    .pill-filter {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      border: 2.5px solid var(--navy);
+      border-radius: 999px;
+      box-shadow: 0 3px 0 var(--navy);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .pill-filter:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 var(--navy);
+    }
+
+    .pill-filter.active {
+      background-color: var(--navy);
+      color: var(--yellow);
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 #0e172a;
+    }
+
+    /* ==========================================================================
+       3. PLAYFUL FLOAT & BOUNCE ANIMATIONS
+       ========================================================================== */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(8px) rotate(-3deg); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .animate-float-reverse {
+      animation: floatReverse 5.2s ease-in-out infinite;
+    }
+
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Heart Button Bounce */
+    .fav-btn svg {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .fav-btn:hover svg {
+      transform: scale(1.18);
+    }
+    .fav-btn.is-fav {
+      background-color: #FFE3EE;
+      color: #E11D48;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(27, 42, 74, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #DCEEFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--navy);
+      border-radius: 999px;
+      border: 2px solid #DCEEFF;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ========================================================================
+       STICKY RESPONSIVE HEADER
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-[#1B2A4A] shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo & Tagline -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-12 h-12 rounded-2xl bg-[#FFD166] border-3 border-[#1B2A4A] shadow-[0_4px_0_#1B2A4A] flex items-center justify-center group-hover:rotate-6 transition-transform" style="border-width:3px;">
+            <!-- Custom Cartoon Book + Star SVG Logo -->
+            <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="14" width="22" height="36" rx="5" fill="#4CC9F0" stroke="#1B2A4A" stroke-width="3.5"/>
+              <rect x="34" y="14" width="22" height="36" rx="5" fill="#FF70A6" stroke="#1B2A4A" stroke-width="3.5"/>
+              <path d="M32 16V50" stroke="#1B2A4A" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M32 4L35.2 10.6L42.5 11.6L37.2 16.7L38.5 24L32 20.5L25.5 24L26.8 16.7L21.5 11.6L28.8 10.6L32 4Z" fill="#FFD166" stroke="#1B2A4A" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-fredoka font-bold text-xl sm:text-2xl text-[#1B2A4A] block leading-none">
+              The English Playground
+            </span>
+            <span class="font-fredoka font-semibold text-xs sm:text-sm text-[#FF70A6] tracking-wider uppercase block mt-1">
+              Play • Learn • Explore
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-2">
+          <a href="#home" class="nav-link font-fredoka font-semibold px-3.5 py-2 rounded-xl hover:bg-[#EFF8FF] transition flex items-center gap-1.5">
+            <span>🏠</span> Home
+          </a>
+          <a href="#games" class="nav-link font-fredoka font-semibold px-3.5 py-2 rounded-xl hover:bg-[#EFF8FF] transition flex items-center gap-1.5">
+            <span>🎮</span> Games
+          </a>
+          <a href="#my-library" class="nav-link font-fredoka font-semibold px-3.5 py-2 rounded-xl hover:bg-[#EFF8FF] transition flex items-center gap-1.5">
+            <span>💖</span> My Library
+            <span id="navFavBadge" class="ml-0.5 px-2 py-0.5 text-xs bg-[#FFD166] border-2 border-[#1B2A4A] rounded-full font-bold">0</span>
+          </a>
+          <a href="#teacher-tools" class="nav-link font-fredoka font-semibold px-3.5 py-2 rounded-xl hover:bg-[#EFF8FF] transition flex items-center gap-1.5">
+            <span>🧰</span> Teacher Tools
+          </a>
+          <a href="#about" class="nav-link font-fredoka font-semibold px-3.5 py-2 rounded-xl hover:bg-[#EFF8FF] transition flex items-center gap-1.5">
+            <span>🌟</span> About
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden cartoon-btn bg-[#FFD166] p-2.5 text-[#1B2A4A]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t-3 border-[#1B2A4A] px-4 pt-3 pb-5 space-y-2" style="border-top-width:3px;">
+      <a href="#home" class="mobile-nav-item block font-fredoka font-semibold text-lg px-4 py-2.5 rounded-xl bg-[#EFF8FF]">🏠 Home</a>
+      <a href="#games" class="mobile-nav-item block font-fredoka font-semibold text-lg px-4 py-2.5 rounded-xl hover:bg-[#EFF8FF]">🎮 Games</a>
+      <a href="#my-library" class="mobile-nav-item flex items-center justify-between font-fredoka font-semibold text-lg px-4 py-2.5 rounded-xl hover:bg-[#EFF8FF]">
+        <span>💖 My Library</span>
+        <span id="mobileFavBadge" class="px-2.5 py-0.5 text-sm bg-[#FFD166] border-2 border-[#1B2A4A] rounded-full">0</span>
+      </a>
+      <a href="#teacher-tools" class="mobile-nav-item block font-fredoka font-semibold text-lg px-4 py-2.5 rounded-xl hover:bg-[#EFF8FF]">🧰 Teacher Tools</a>
+      <a href="#about" class="mobile-nav-item block font-fredoka font-semibold text-lg px-4 py-2.5 rounded-xl hover:bg-[#EFF8FF]">🌟 About</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- ======================================================================
+         HOMEPAGE HERO SECTION
+         ====================================================================== -->
+    <section id="home" class="relative pt-8 pb-12 md:pt-14 md:pb-16 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="cartoon-card bg-gradient-to-br from-white via-[#FFFDF7] to-[#E3F5FF] p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+          
+          <!-- Decorative Corner Rainbow Arc -->
+          <div class="hidden sm:block absolute -top-12 -right-12 w-48 h-48 rounded-full border-[12px] border-[#FF70A6]/25 pointer-events-none"></div>
+          <div class="hidden sm:block absolute -top-6 -right-6 w-36 h-36 rounded-full border-[12px] border-[#FFD166]/35 pointer-events-none"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+            
+            <!-- Left Text Column -->
+            <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFD166] border-2 border-[#1B2A4A] font-fredoka font-semibold text-sm shadow-[0_3px_0_#1B2A4A]">
+                <span>🎒</span> Grades 1–6 Elementary English Portal
+              </div>
+
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#1B2A4A] leading-tight">
+                Learning is better when it's <span class="text-[#FF70A6] underline decoration-[#FFD166] decoration-wavy decoration-4 underline-offset-4">fun!</span>
+              </h1>
+
+              <p class="text-lg sm:text-xl text-[#334770] font-semibold max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                Discover interactive English games, creative classroom activities, and exciting learning adventures.
+              </p>
+
+              <!-- Primary Action Buttons -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                <a href="#games" class="cartoon-btn bg-[#06D6A0] text-[#1B2A4A] text-lg sm:text-xl px-7 py-3.5">
+                  <span>🚀</span> Explore Games
+                </a>
+                <a href="#my-library" class="cartoon-btn bg-[#FFD166] text-[#1B2A4A] text-lg px-6 py-3.5">
+                  <span>💖</span> My Library
+                </a>
+              </div>
+
+              <!-- Quick Trust / Classroom Pills -->
+              <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-sm font-bold text-[#334770]">
+                <span class="bg-white/90 px-3 py-1 rounded-xl border-2 border-[#1B2A4A]/20">✅ Kid-Safe & Free</span>
+                <span class="bg-white/90 px-3 py-1 rounded-xl border-2 border-[#1B2A4A]/20">🖥️ Smartboard Ready</span>
+                <span class="bg-white/90 px-3 py-1 rounded-xl border-2 border-[#1B2A4A]/20">📱 Tablet & iPad Friendly</span>
+              </div>
+            </div>
+
+            <!-- Right Cartoon Educational Illustration -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="relative w-full max-w-md">
+                <!-- Floating Star Top Left -->
+                <div class="absolute -top-4 -left-2 animate-float z-20">
+                  <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                    <path d="M32 4L39.8 20.8L58 23.1L44.6 35.7L48.1 53.8L32 45L15.9 53.8L19.4 35.7L6 23.1L24.2 20.8L32 4Z" fill="#FFD166" stroke="#1B2A4A" stroke-width="4" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+
+                <!-- Floating Pencil Bottom Right -->
+                <div class="absolute -bottom-3 right-0 animate-float-reverse z-20">
+                  <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none">
+                    <g transform="rotate(-25 32 32)">
+                      <rect x="24" y="10" width="16" height="36" rx="3" fill="#FF70A6" stroke="#1B2A4A" stroke-width="3.5"/>
+                      <rect x="24" y="10" width="16" height="8" fill="#4CC9F0" stroke="#1B2A4A" stroke-width="3.5"/>
+                      <polygon points="24,46 40,46 32,58" fill="#FFD166" stroke="#1B2A4A" stroke-width="3.5" stroke-linejoin="round"/>
+                      <polygon points="29,53 35,53 32,58" fill="#1B2A4A"/>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Main Cartoon Classroom Adventure Illustration -->
+                <svg class="w-full h-auto drop-shadow-sm" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Soft Pastel Cloud / Island Backdrop -->
+                  <ellipse cx="210" cy="295" rx="165" ry="26" fill="#4CC9F0" fill-opacity="0.35"/>
+                  <path d="M60 220C40 220 26 205 26 186C26 168 39 153 56 151C63 116 94 90 131 90C147 90 162 95 174 104C189 82 214 68 243 68C288 68 325 103 328 147C355 151 376 174 376 202C376 233 351 258 320 258H85C65 258 48 241 48 220H60Z" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="4"/>
+
+                  <!-- Rainbow Arch -->
+                  <path d="M105 190C105 132 152 85 210 85C268 85 315 132 315 190" stroke="#FF70A6" stroke-width="14" stroke-linecap="round"/>
+                  <path d="M119 190C119 140 160 99 210 99C260 99 301 140 301 190" stroke="#FFD166" stroke-width="14" stroke-linecap="round"/>
+                  <path d="M133 190C133 148 168 113 210 113C252 113 287 148 287 190" stroke="#06D6A0" stroke-width="14" stroke-linecap="round"/>
+                  <path d="M147 190C147 155 175 127 210 127C245 127 273 155 273 190" stroke="#4CC9F0" stroke-width="14" stroke-linecap="round"/>
+
+                  <!-- Friendly Smiling Book Character (Center) -->
+                  <g transform="translate(132, 148)">
+                    <!-- Book Cover -->
+                    <rect x="10" y="18" width="136" height="96" rx="16" fill="#B388EB" stroke="#1B2A4A" stroke-width="4.5"/>
+                    <!-- Left & Right Pages -->
+                    <path d="M22 14C45 14 66 20 78 30V106C66 96 45 90 22 90V14Z" fill="#FFFDF7" stroke="#1B2A4A" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M134 14C111 14 90 20 78 30V106C90 96 111 90 134 90V14Z" fill="#FFFDF7" stroke="#1B2A4A" stroke-width="4" stroke-linejoin="round"/>
+                    <!-- Cute Eyes & Smile -->
+                    <circle cx="52" cy="52" r="5.5" fill="#1B2A4A"/>
+                    <circle cx="104" cy="52" r="5.5" fill="#1B2A4A"/>
+                    <circle cx="54" cy="50" r="2" fill="#FFFFFF"/>
+                    <circle cx="106" cy="50" r="2" fill="#FFFFFF"/>
+                    <!-- Rosy Cheeks -->
+                    <ellipse cx="42" cy="62" rx="6" ry="3.5" fill="#FF70A6" fill-opacity="0.7"/>
+                    <ellipse cx="114" cy="62" rx="6" ry="3.5" fill="#FF70A6" fill-opacity="0.7"/>
+                    <!-- Happy Mouth -->
+                    <path d="M68 64C72 71 84 71 88 64" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>
+                    <!-- A B C Floating Badges -->
+                    <rect x="26" y="-12" width="32" height="32" rx="9" fill="#FFD166" stroke="#1B2A4A" stroke-width="3.5" transform="rotate(-10 26 -12)"/>
+                    <text x="35" y="10" fill="#1B2A4A" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" transform="rotate(-10 26 -12)">A</text>
+
+                    <rect x="98" y="-16" width="32" height="32" rx="9" fill="#06D6A0" stroke="#1B2A4A" stroke-width="3.5" transform="rotate(12 98 -16)"/>
+                    <text x="108" y="6" fill="#1B2A4A" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" transform="rotate(12 98 -16)">B</text>
+                  </g>
+
+                  <!-- Cute Gamepad Icon Badge Left -->
+                  <g transform="translate(56, 200)">
+                    <rect x="0" y="0" width="66" height="46" rx="18" fill="#FFD166" stroke="#1B2A4A" stroke-width="4"/>
+                    <path d="M18 17V29M12 23H24" stroke="#1B2A4A" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="46" cy="20" r="3.5" fill="#FF70A6"/>
+                    <circle cx="53" cy="26" r="3.5" fill="#4CC9F0"/>
+                  </g>
+
+                  <!-- Cute Trophy Badge Right -->
+                  <g transform="translate(302, 192)">
+                    <rect x="0" y="0" width="60" height="54" rx="16" fill="#4CC9F0" stroke="#1B2A4A" stroke-width="4"/>
+                    <path d="M20 14H40V24C40 29.5 35.5 34 30 34C24.5 34 20 29.5 20 24V14Z" fill="#FFD166" stroke="#1B2A4A" stroke-width="3"/>
+                    <path d="M30 34V41M22 41H38" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4 GAME CATEGORIES SECTION
+         ====================================================================== -->
+    <section id="categories" class="py-8 md:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="inline-block px-4 py-1 rounded-full bg-[#B388EB]/30 border-2 border-[#1B2A4A] font-fredoka font-semibold text-sm mb-2">
+            🎯 Choose Your Adventure
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#1B2A4A]">Explore by Game Category</h2>
+          <p class="text-[#334770] font-semibold mt-2">Click any category card below to jump straight to matching English games!</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Category 1: Phonics & Reading -->
+          <button type="button" data-category-card="Phonics & Reading" class="category-trigger cartoon-card cartoon-card-hover text-left p-6 bg-[#FFF5F8] flex flex-col justify-between group">
+            <div>
+              <div class="w-16 h-16 rounded-2xl bg-[#FF70A6] border-3 border-[#1B2A4A] shadow-[0_4px_0_#1B2A4A] flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform" style="border-width:3px;">
+                📖
+              </div>
+              <h3 class="text-xl font-bold text-[#1B2A4A] mb-3">PHONICS &amp; READING</h3>
+              <ul class="space-y-1.5 text-sm font-bold text-[#334770]">
+                <li class="flex items-center gap-2"><span class="text-[#FF70A6]">●</span> Phonics</li>
+                <li class="flex items-center gap-2"><span class="text-[#FF70A6]">●</span> Spelling</li>
+                <li class="flex items-center gap-2"><span class="text-[#FF70A6]">●</span> Reading comprehension</li>
+                <li class="flex items-center gap-2"><span class="text-[#FF70A6]">●</span> Word recognition</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t-2 border-dashed border-[#1B2A4A]/20 flex items-center justify-between font-fredoka font-semibold text-sm text-[#1B2A4A]">
+              <span>Browse Games</span>
+              <span class="group-hover:translate-x-1 transition-transform">➔</span>
+            </div>
+          </button>
+
+          <!-- Category 2: Vocabulary & English -->
+          <button type="button" data-category-card="Vocabulary & English" class="category-trigger cartoon-card cartoon-card-hover text-left p-6 bg-[#F2FFF9] flex flex-col justify-between group">
+            <div>
+              <div class="w-16 h-16 rounded-2xl bg-[#06D6A0] border-3 border-[#1B2A4A] shadow-[0_4px_0_#1B2A4A] flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform" style="border-width:3px;">
+                💬
+              </div>
+              <h3 class="text-xl font-bold text-[#1B2A4A] mb-3">VOCABULARY &amp; ENGLISH</h3>
+              <ul class="space-y-1.5 text-sm font-bold text-[#334770]">
+                <li class="flex items-center gap-2"><span class="text-[#06D6A0]">●</span> Vocabulary</li>
+                <li class="flex items-center gap-2"><span class="text-[#06D6A0]">●</span> Grammar</li>
+                <li class="flex items-center gap-2"><span class="text-[#06D6A0]">●</span> Sentence building</li>
+                <li class="flex items-center gap-2"><span class="text-[#06D6A0]">●</span> Listening and speaking</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t-2 border-dashed border-[#1B2A4A]/20 flex items-center justify-between font-fredoka font-semibold text-sm text-[#1B2A4A]">
+              <span>Browse Games</span>
+              <span class="group-hover:translate-x-1 transition-transform">➔</span>
+            </div>
+          </button>
+
+          <!-- Category 3: Classroom & Team Games -->
+          <button type="button" data-category-card="Classroom & Team Games" class="category-trigger cartoon-card cartoon-card-hover text-left p-6 bg-[#FFFDF0] flex flex-col justify-between group">
+            <div>
+              <div class="w-16 h-16 rounded-2xl bg-[#FFD166] border-3 border-[#1B2A4A] shadow-[0_4px_0_#1B2A4A] flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform" style="border-width:3px;">
+                🏆
+              </div>
+              <h3 class="text-xl font-bold text-[#1B2A4A] mb-3">CLASSROOM &amp; TEAM GAMES</h3>
+              <ul class="space-y-1.5 text-sm font-bold text-[#334770]">
+                <li class="flex items-center gap-2"><span class="text-[#E09F00]">●</span> Bingo</li>
+                <li class="flex items-center gap-2"><span class="text-[#E09F00]">●</span> Quizzes</li>
+                <li class="flex items-center gap-2"><span class="text-[#E09F00]">●</span> Team challenges</li>
+                <li class="flex items-center gap-2"><span class="text-[#E09F00]">●</span> Classroom activities</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t-2 border-dashed border-[#1B2A4A]/20 flex items-center justify-between font-fredoka font-semibold text-sm text-[#1B2A4A]">
+              <span>Browse Games</span>
+              <span class="group-hover:translate-x-1 transition-transform">➔</span>
+            </div>
+          </button>
+
+          <!-- Category 4: Action & Arcade Games -->
+          <button type="button" data-category-card="Action & Arcade Games" class="category-trigger cartoon-card cartoon-card-hover text-left p-6 bg-[#F0FAFF] flex flex-col justify-between group">
+            <div>
+              <div class="w-16 h-16 rounded-2xl bg-[#4CC9F0] border-3 border-[#1B2A4A] shadow-[0_4px_0_#1B2A4A] flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform" style="border-width:3px;">
+                🕹️
+              </div>
+              <h3 class="text-xl font-bold text-[#1B2A4A] mb-3">ACTION &amp; ARCADE GAMES</h3>
+              <ul class="space-y-1.5 text-sm font-bold text-[#334770]">
+                <li class="flex items-center gap-2"><span class="text-[#0096C7]">●</span> Interactive challenges</li>
+                <li class="flex items-center gap-2"><span class="text-[#0096C7]">●</span> Word adventures</li>
+                <li class="flex items-center gap-2"><span class="text-[#0096C7]">●</span> Puzzle games</li>
+                <li class="flex items-center gap-2"><span class="text-[#0096C7]">●</span> Educational arcade games</li>
+              </ul>
+            </div>
+            <div class="mt-5 pt-3 border-t-2 border-dashed border-[#1B2A4A]/20 flex items-center justify-between font-fredoka font-semibold text-sm text-[#1B2A4A]">
+              <span>Browse Games</span>
+              <span class="group-hover:translate-x-1 transition-transform">➔</span>
+            </div>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FEATURED GAMES SPOTLIGHT & FULL GAME LIBRARY
+         ====================================================================== -->
+    <section id="games" class="py-10 md:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Featured Games Strip -->
+        <div class="mb-12">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div class="flex items-center gap-3">
+              <span class="w-11 h-11 rounded-2xl bg-[#FFD166] border-3 border-[#1B2A4A] shadow-[0_4px_0_#1B2A4A] flex items-center justify-center text-2xl" style="border-width:3px;">⭐</span>
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#1B2A4A]">Featured Classroom Favorites</h2>
+                <p class="text-sm font-bold text-[#334770]">Top picks ready for instant classroom play</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="featuredGamesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated dynamically by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Main Game Library Header & Filter Controls -->
+        <div class="cartoon-card p-6 sm:p-8 bg-white mb-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b-3 border-dashed border-[#1B2A4A]/20">
+            <div>
+              <h2 class="text-3xl sm:text-4xl font-bold text-[#1B2A4A] flex items-center gap-2.5">
+                <span>🎮</span> Game Library
+              </h2>
+              <p class="text-[#334770] font-semibold mt-1">Filter by category, grade level, or search by keyword.</p>
+            </div>
+
+            <!-- Search Bar + Clear Filters -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div class="relative flex-grow sm:w-72">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg">🔍</span>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Search games (e.g., Weather, Bingo)..."
+                  class="w-full pl-10 pr-4 py-2.5 rounded-2xl border-3 border-[#1B2A4A] font-semibold text-[#1B2A4A] placeholder-[#334770]/60 focus:outline-none focus:ring-4 focus:ring-[#4CC9F0]/40"
+                  style="border-width:3px;"
+                />
+              </div>
+              <button id="clearFiltersBtn" type="button" class="cartoon-btn bg-[#FFE3EE] text-[#1B2A4A] px-4 py-2.5 text-sm">
+                <span>🔄</span> Clear Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="pt-5 space-y-4">
+            <div>
+              <span class="block font-fredoka font-semibold text-sm uppercase tracking-wider text-[#334770] mb-2">Category:</span>
+              <div id="categoryFilters" class="flex flex-wrap gap-2">
+                <button type="button" data-category="All" class="pill-filter active bg-white px-4 py-1.5 text-sm">All Games</button>
+                <button type="button" data-category="Phonics & Reading" class="pill-filter bg-[#FFF5F8] px-4 py-1.5 text-sm">📖 Phonics &amp; Reading</button>
+                <button type="button" data-category="Vocabulary & English" class="pill-filter bg-[#F2FFF9] px-4 py-1.5 text-sm">💬 Vocabulary &amp; English</button>
+                <button type="button" data-category="Classroom & Team Games" class="pill-filter bg-[#FFFDF0] px-4 py-1.5 text-sm">🏆 Classroom &amp; Team Games</button>
+                <button type="button" data-category="Action & Arcade Games" class="pill-filter bg-[#F0FAFF] px-4 py-1.5 text-sm">🕹️ Action &amp; Arcade Games</button>
+              </div>
+            </div>
+
+            <!-- Grade Level Filter Pills -->
+            <div>
+              <span class="block font-fredoka font-semibold text-sm uppercase tracking-wider text-[#334770] mb-2">Grade Level:</span>
+              <div id="gradeFilters" class="flex flex-wrap gap-2">
+                <button type="button" data-grade="All" class="pill-filter active bg-white px-3.5 py-1.5 text-sm">All Grades</button>
+                <button type="button" data-grade="Grade 1" class="pill-filter bg-white px-3.5 py-1.5 text-sm">Grade 1</button>
+                <button type="button" data-grade="Grade 2" class="pill-filter bg-white px-3.5 py-1.5 text-sm">Grade 2</button>
+                <button type="button" data-grade="Grade 3" class="pill-filter bg-white px-3.5 py-1.5 text-sm">Grade 3</button>
+                <button type="button" data-grade="Grade 4" class="pill-filter bg-white px-3.5 py-1.5 text-sm">Grade 4</button>
+                <button type="button" data-grade="Grade 5" class="pill-filter bg-white px-3.5 py-1.5 text-sm">Grade 5</button>
+                <button type="button" data-grade="Grade 6" class="pill-filter bg-white px-3.5 py-1.5 text-sm">Grade 6</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Results Bar -->
+          <div class="mt-5 pt-4 border-t-2 border-[#EFF8FF] flex items-center justify-between text-sm font-bold text-[#334770]">
+            <span id="resultsCount">Showing 6 games</span>
+            <span class="hidden sm:inline">Tip: Click the ❤️ heart on any game to save it to My Library!</span>
+          </div>
+        </div>
+
+        <!-- Responsive Game Card Grid -->
+        <div id="gamesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Populated dynamically by JavaScript -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyGamesState" class="hidden cartoon-card p-10 text-center bg-white mt-6">
+          <div class="text-5xl mb-3">🔎</div>
+          <h3 class="text-2xl font-bold text-[#1B2A4A]">No matching games found!</h3>
+          <p class="text-[#334770] font-semibold mt-1 mb-5">Try clearing your search or choosing a different grade or category.</p>
+          <button type="button" id="resetEmptyBtn" class="cartoon-btn bg-[#FFD166] px-6 py-2.5">Show All Games</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MY LIBRARY SECTION (LOCALSTORAGE FAVORITES & RECENTLY PLAYED)
+         ====================================================================== -->
+    <section id="my-library" class="py-10 md:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="cartoon-card bg-[#FFFDF7] p-6 sm:p-8 lg:p-10">
+          
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b-3 border-dashed border-[#1B2A4A]/20">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-[#FF70A6] border-3 border-[#1B2A4A] shadow-[0_4px_0_#1B2A4A] flex items-center justify-center text-3xl" style="border-width:3px;">
+                💖
+              </div>
+              <div>
+                <h2 class="text-3xl font-bold text-[#1B2A4A]">My Library</h2>
+                <p class="text-[#334770] font-semibold">Saved automatically on this browser &amp; device—no login needed!</p>
+              </div>
+            </div>
+
+            <!-- Library Tabs -->
+            <div class="flex items-center gap-2">
+              <button type="button" id="tabFavorites" class="cartoon-btn bg-[#FFD166] px-4 py-2 text-sm">
+                ❤️ Saved Favorites (<span id="favTabCount">0</span>)
+              </button>
+              <button type="button" id="tabRecent" class="cartoon-btn bg-white px-4 py-2 text-sm">
+                🕒 Recently Played (<span id="recentTabCount">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <!-- Favorites View -->
+          <div id="favoritesPanel" class="pt-6">
+            <div id="favoritesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="emptyFavoritesMsg" class="text-center py-10 px-4 bg-[#EFF8FF]/70 rounded-2xl border-2 border-dashed border-[#1B2A4A]/30">
+              <div class="text-4xl mb-2">💝</div>
+              <h3 class="text-xl font-bold text-[#1B2A4A]">Your favorites shelf is empty!</h3>
+              <p class="text-[#334770] font-semibold mt-1 mb-4">Click the heart button on any game card to pin your favorite lessons right here for fast classroom access.</p>
+              <a href="#games" class="cartoon-btn bg-[#06D6A0] px-5 py-2 text-sm">Browse Games</a>
+            </div>
+          </div>
+
+          <!-- Recently Played View -->
+          <div id="recentPanel" class="hidden pt-6">
+            <div class="flex justify-end mb-4">
+              <button type="button" id="clearHistoryBtn" class="text-sm font-fredoka font-semibold text-[#E11D48] hover:underline">
+                🗑️ Clear Play History
+              </button>
+            </div>
+            <div id="recentGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="emptyRecentMsg" class="text-center py-10 px-4 bg-[#EFF8FF]/70 rounded-2xl border-2 border-dashed border-[#1B2A4A]/30">
+              <div class="text-4xl mb-2">🕹️</div>
+              <h3 class="text-xl font-bold text-[#1B2A4A]">No games played yet today!</h3>
+              <p class="text-[#334770] font-semibold mt-1">Launch any game and it will automatically appear here for quick replay.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TEACHER TOOLS SECTION (WITH INTERACTIVE CLASSROOM MINI-TOOLS)
+         ====================================================================== -->
+    <section id="teacher-tools" class="py-10 md:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block px-4 py-1 rounded-full bg-[#06D6A0]/30 border-2 border-[#1B2A4A] font-fredoka font-semibold text-sm mb-2">
+            🍎 Classroom Helpers
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#1B2A4A]">Teacher Tools</h2>
+          <p class="text-[#334770] font-semibold mt-2">Handy classroom utilities built right in—click any tool to launch a quick classroom widget!</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Tool 1: Random Name Picker -->
+          <div class="cartoon-card cartoon-card-hover p-6 bg-white flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-[#FFD166] border-3 border-[#1B2A4A] shadow-[0_4px_0_#1B2A4A] flex items-center justify-center text-3xl" style="border-width:3px;">🎲</div>
+                <span class="px-3 py-1 rounded-full bg-[#EFF8FF] border-2 border-[#1B2A4A] font-fredoka text-xs font-semibold">Interactive</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#1B2A4A] mb-2">Random Name Picker</h3>
+              <p class="text-sm font-semibold text-[#334770]">Spin and pick a lucky student volunteer fairly for reading aloud or answering questions.</p>
+            </div>
+            <button type="button" data-tool="picker" class="open-tool-btn cartoon-btn bg-[#FFD166] w-full py-2.5 mt-5 text-sm">
+              Launch Name Picker
+            </button>
+          </div>
+
+          <!-- Tool 2: Classroom Timer -->
+          <div class="cartoon-card cartoon-card-hover p-6 bg-white flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-[#4CC9F0] border-3 border-[#1B2A4A] shadow-[0_4px_0_#1B2A4A] flex items-center justify-center text-3xl" style="border-width:3px;">⏱️</div>
+                <span class="px-3 py-1 rounded-full bg-[#EFF8FF] border-2 border-[#1B2A4A] font-fredoka text-xs font-semibold">Interactive</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#1B2A4A] mb-2">Classroom Timer</h3>
+              <p class="text-sm font-semibold text-[#334770]">Big, colorful countdown timer for station rotations, pair-share speaking, and speed rounds.</p>
+            </div>
+            <button type="button" data-tool="timer" class="open-tool-btn cartoon-btn bg-[#4CC9F0] w-full py-2.5 mt-5 text-sm">
+              Launch Timer
+            </button>
+          </div>
+
+          <!-- Tool 3: Scoreboard -->
+          <div class="cartoon-card cartoon-card-hover p-6 bg-white flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-[#06D6A0] border-3 border-[#1B2A4A] shadow-[0_4px_0_#1B2A4A] flex items-center justify-center text-3xl" style="border-width:3px;">🏅</div>
+                <span class="px-3 py-1 rounded-full bg-[#EFF8FF] border-2 border-[#1B2A4A] font-fredoka text-xs font-semibold">Interactive</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#1B2A4A] mb-2">Team Scoreboard</h3>
+              <p class="text-sm font-semibold text-[#334770]">Keep track of team stars and points during whole-class quizzes and board races.</p>
+            </div>
+            <button type="button" data-tool="scoreboard" class="open-tool-btn cartoon-btn bg-[#06D6A0] w-full py-2.5 mt-5 text-sm">
+              Launch Scoreboard
+            </button>
+          </div>
+
+          <!-- Tool 4: Random Group Generator -->
+          <div class="cartoon-card cartoon-card-hover p-6 bg-white flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-14 h-14 rounded-2xl bg-[#FF70A6] border-3 border-[#1B2A4A] shadow-[0_4px_0_#1B2A4A] flex items-center justify-center text-3xl" style="border-width:3px;">👥</div>
+                <span class="px-3 py-1 rounded-full bg-[#EFF8FF] border-2 border-[#1B2A4A] font-fredoka text-xs font-semibold">Interactive</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#1B2A4A] mb-2">Random Group Generator</h3>
+              <p class="text-sm font-semibold text-[#334770]">Instantly split your class roster into balanced teams or speaking pairs in one click.</p>
+            </div>
+            <button type="button" data-tool="groups" class="open-tool-btn cartoon-btn bg-[#FF70A6] w-full py-2.5 mt-5 text-sm">
+              Launch Group Maker
+            </button>
+          </div>
+
+          <!-- Tool 5: Classroom Instructions -->
+          <div class="cartoon-card cartoon-card-hover p-6 bg-white flex flex-col justify-between sm:col-span-2 lg:col-span-2">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+              <div class="w-16 h-16 shrink-0 rounded-2xl bg-[#B388EB] border-3 border-[#1B2A4A] shadow-[0_4px_0_#1B2A4A] flex items-center justify-center text-3xl" style="border-width:3px;">📋</div>
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="text-xl font-bold text-[#1B2A4A]">Visual Classroom Instructions</h3>
+                  <span class="px-3 py-0.5 rounded-full bg-[#EFF8FF] border-2 border-[#1B2A4A] font-fredoka text-xs font-semibold">Smartboard Display</span>
+                </div>
+                <p class="text-sm font-semibold text-[#334770]">Display clear, kid-friendly step-by-step English activity icons on your projector or smartboard (Listen, Speak, Write, Work in Pairs, Quiet Time).</p>
+              </div>
+            </div>
+            <button type="button" data-tool="instructions" class="open-tool-btn cartoon-btn bg-[#B388EB] w-full sm:w-auto sm:self-end px-6 py-2.5 mt-5 text-sm">
+              Open Visual Cue Board
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT & FUTURE ROADMAP SECTION
+         ====================================================================== -->
+    <section id="about" class="py-10 md:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="cartoon-card bg-gradient-to-r from-[#FFFDF7] to-[#F3ECFF] p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="inline-block px-4 py-1 rounded-full bg-[#FFD166] border-2 border-[#1B2A4A] font-fredoka font-semibold text-sm">
+                🌈 About The English Playground
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-bold text-[#1B2A4A]">Built for Joyful English Classrooms</h2>
+              <p class="text-[#334770] font-semibold leading-relaxed">
+                <strong>The English Playground</strong> brings together interactive HTML5 learning games, vocabulary adventures, and classroom tools in one colorful, distraction-free home for Grades 1–6 students and English teachers.
+              </p>
+              <p class="text-[#334770] font-semibold leading-relaxed">
+                Designed to run smoothly on classroom interactive whiteboards, school Chromebooks, iPads, and home computers—with zero logins required to start playing right away.
+              </p>
+            </div>
+
+            <!-- Future Expansion Architecture Badges -->
+            <div class="lg:col-span-5 bg-white/90 rounded-2xl border-3 border-[#1B2A4A] p-5 shadow-[0_4px_0_#1B2A4A]" style="border-width:3px;">
+              <h3 class="font-fredoka font-bold text-lg text-[#1B2A4A] mb-3 flex items-center gap-2">
+                <span>🚀</span> Growing With Our Community
+              </h3>
+              <ul class="space-y-2.5 text-sm font-bold text-[#334770]">
+                <li class="flex items-center justify-between bg-[#EFF8FF] px-3 py-2 rounded-xl">
+                  <span>📄 Printable Worksheets &amp; Flashcards</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full bg-[#FFD166] border border-[#1B2A4A]">Planned</span>
+                </li>
+                <li class="flex items-center justify-between bg-[#EFF8FF] px-3 py-2 rounded-xl">
+                  <span>☁️ Cloud-Synced Teacher Libraries</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full bg-[#FFD166] border border-[#1B2A4A]">Planned</span>
+                </li>
+                <li class="flex items-center justify-between bg-[#EFF8FF] px-3 py-2 rounded-xl">
+                  <span>🤝 Community Teacher Game Sharing</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full bg-[#FFD166] border border-[#1B2A4A]">Planned</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="bg-[#1B2A4A] text-white mt-10 border-t-4 border-[#FFD166]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <div class="font-fredoka font-bold text-2xl text-[#FFD166]">The English Playground</div>
+          <p class="text-sm text-[#DCEEFF] font-semibold mt-1">Play • Learn • Explore — Elementary English Games &amp; Classroom Portal</p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-5 font-fredoka text-sm">
+          <a href="#home" class="hover:text-[#FFD166] transition">Home</a>
+          <a href="#games" class="hover:text-[#FFD166] transition">Games</a>
+          <a href="#my-library" class="hover:text-[#FFD166] transition">My Library</a>
+          <a href="#teacher-tools" class="hover:text-[#FFD166] transition">Teacher Tools</a>
+          <a href="#about" class="hover:text-[#FFD166] transition">About</a>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-white/15 text-center text-xs text-[#DCEEFF]/80 font-semibold">
+        © <span id="footerYear"></span> The English Playground. Crafted with ❤️ for elementary students and teachers.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       EMBEDDED GAME PLAYER MODAL (IFRAME + FULLSCREEN + NEW TAB FALLBACK)
+       ======================================================================== -->
+  <div id="gamePlayerModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-2 sm:p-5">
+    <div id="gamePlayerContainer" class="cartoon-card bg-white w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden animate-pop">
+      
+      <!-- Modal Top Control Bar -->
+      <div class="bg-[#FFD166] border-b-3 border-[#1B2A4A] px-4 py-3 flex flex-wrap items-center justify-between gap-3" style="border-bottom-width:3px;">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="text-2xl">🎮</span>
+          <div class="truncate">
+            <h3 id="modalGameTitle" class="font-fredoka font-bold text-lg sm:text-xl text-[#1B2A4A] truncate">Game Title</h3>
+            <p id="modalGameMeta" class="text-xs font-bold text-[#1B2A4A]/80 truncate">Category • Grades</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Favorite inside Player -->
+          <button type="button" id="modalFavBtn" class="cartoon-btn bg-white px-3 py-1.5 text-sm" title="Save to My Library">
+            <span id="modalFavIcon">🤍</span> <span class="hidden sm:inline">Favorite</span>
+          </button>
+
+          <!-- Fullscreen Toggle -->
+          <button type="button" id="modalFullscreenBtn" class="cartoon-btn bg-[#4CC9F0] px-3 py-1.5 text-sm" title="Toggle Fullscreen">
+            <span>⛶</span> <span class="hidden sm:inline">Fullscreen</span>
+          </button>
+
+          <!-- Open in New Tab Fallback -->
+          <a id="modalNewTabBtn" href="#" target="_blank" rel="noopener noreferrer" class="cartoon-btn bg-[#06D6A0] px-3 py-1.5 text-sm" title="Open Game in New Tab">
+            <span>↗️</span> <span class="hidden sm:inline">New Tab</span>
+          </a>
+
+          <!-- Close Modal -->
+          <button type="button" id="closePlayerBtn" class="cartoon-btn bg-[#FF70A6] px-3.5 py-1.5 text-sm" aria-label="Close Game">
+            ✕ Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Iframe Viewport / Placeholder Interactive Sandbox -->
+      <div class="relative flex-grow bg-[#EFF8FF] w-full h-full overflow-hidden">
+        <iframe
+          id="gameIframe"
+          src="about:blank"
+          title="Educational Game Player"
+          class="w-full h-full border-0 hidden"
+          allow="fullscreen; autoplay"
+        ></iframe>
+
+        <!-- Friendly Demo Sandbox shown when a game still uses the placeholder GitHub URL -->
+        <div id="placeholderGameSandbox" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center overflow-y-auto">
+          <div class="max-w-xl cartoon-card bg-white p-6 sm:p-8 space-y-4">
+            <div class="inline-block px-3.5 py-1 rounded-full bg-[#FFD166] border-2 border-[#1B2A4A] font-fredoka text-xs font-bold">
+              🔗 Ready for Your GitHub Pages Link
+            </div>
+            <h4 id="sandboxTitle" class="text-2xl sm:text-3xl font-bold text-[#1B2A4A]">Weather Fun</h4>
+            <p class="text-sm sm:text-base font-semibold text-[#334770]">
+              This game card is currently using a placeholder URL. Once you paste your real GitHub Pages link into <code class="bg-[#EFF8FF] px-2 py-0.5 rounded border border-[#1B2A4A]/30">GAMES_DATABASE</code>, your live HTML game will load right inside this frame!
+            </p>
+
+            <!-- Mini Interactive Preview Activity so teachers/students can test the modal -->
+            <div class="bg-[#EFF8FF] p-4 rounded-2xl border-2 border-[#1B2A4A] text-left space-y-3">
+              <div class="font-fredoka font-bold text-sm text-[#1B2A4A] flex items-center justify-between">
+                <span>✨ Quick Classroom Warm-Up Preview:</span>
+                <span id="miniQuizScore" class="text-[#06D6A0]">Score: 0</span>
+              </div>
+              <p id="miniQuizPrompt" class="font-bold text-[#1B2A4A]">What do you wear when it is rainy outside?</p>
+              <div id="miniQuizOptions" class="grid grid-cols-2 gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TEACHER TOOL INTERACTIVE MODAL
+       ======================================================================== -->
+  <div id="teacherToolModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="cartoon-card bg-white w-full max-w-xl overflow-hidden animate-pop">
+      <div class="bg-[#4CC9F0] border-b-3 border-[#1B2A4A] px-5 py-3.5 flex items-center justify-between" style="border-bottom-width:3px;">
+        <h3 id="toolModalTitle" class="font-fredoka font-bold text-xl text-[#1B2A4A]">Teacher Tool</h3>
+        <button type="button" id="closeToolModalBtn" class="cartoon-btn bg-[#FF70A6] px-3 py-1 text-sm">✕ Close</button>
+      </div>
+      <div id="toolModalBody" class="p-6">
+        <!-- Dynamically injected tool UI -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden cartoon-card bg-[#1B2A4A] text-white px-5 py-3 font-fredoka text-sm shadow-lg">
+    Saved to My Library!
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: CENTRALIZED GAME DATABASE + FILTERING + PLAYER + LOCALSTORAGE
+       ======================================================================== -->
+  <script>
+    /**
+     * ==========================================================================
+     * 1. CENTRALIZED GAME DATABASE (EDIT HERE TO ADD YOUR GITHUB PAGES GAMES!)
+     * ==========================================================================
+     * How to connect your existing GitHub HTML games:
+     * 1. Copy one of the objects below.
+     * 2. Give it a unique `id` (e.g., "animals-quiz").
+     * 3. Update `title`, `description`, `category`, and `grades`.
+     *    Valid categories:
+     *      - "Phonics & Reading"
+     *      - "Vocabulary & English"
+     *      - "Classroom & Team Games"
+     *      - "Action & Arcade Games"
+     * 4. Set `thumbnail` to your image path (e.g., "assets/thumbnails/weather.png")
+     *    OR leave `thumbnail` as "" to automatically use the built-in cartoon SVG card!
+     * 5. Replace `url` with your real GitHub Pages link:
+     *    e.g., "https://yourusername.github.io/weather-fun/"
+     */
+    const GAMES_DATABASE = [
+      {
+        id: "weather-fun",
+        title: "Weather Fun",
+        description: "Match sunny, rainy, snowy, and stormy weather words with fun animations and sound cues!",
+        category: "Vocabulary & English",
+        grades: ["Grade 3", "Grade 4"],
+        thumbnail: "", // Optional: "assets/thumbnails/weather.png" (auto-uses cartoon illustration if empty or missing)
+        iconType: "weather",
+        accentColor: "#4CC9F0",
+        url: "https://YOUR-GITHUB-PAGES-LINK/weather-fun",
+        featured: true
+      },
+      {
+        id: "feelings-game",
+        title: "Feelings Game",
+        description: "Explore happy, excited, sleepy, and surprised expressions while practicing 'How are you?' sentences.",
+        category: "Vocabulary & English",
+        grades: ["Grade 1", "Grade 2"],
+        thumbnail: "", // Optional: "assets/thumbnails/feelings.png"
+        iconType: "feelings",
+        accentColor: "#FFD166",
+        url: "https://YOUR-GITHUB-PAGES-LINK/feelings-game",
+        featured: true
+      },
+      {
+        id: "decode-challenge",
+        title: "Decode Challenge",
+        description: "Crack secret phonics codes, blend letter sounds, and unlock treasure chests word by word!",
+        category: "Phonics & Reading",
+        grades: ["Grade 2", "Grade 3", "Grade 4"],
+        thumbnail: "", // Optional: "assets/thumbnails/decode.png"
+        iconType: "decode",
+        accentColor: "#FF70A6",
+        url: "https://YOUR-GITHUB-PAGES-LINK/decode-challenge",
+        featured: true
+      },
+      {
+        id: "vocabulary-bingo",
+        title: "Vocabulary Bingo",
+        description: "Interactive classroom bingo board with randomized word calls for exciting whole-class team play!",
+        category: "Classroom & Team Games",
+        grades: ["Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6"],
+        thumbnail: "", // Optional: "assets/thumbnails/bingo.png"
+        iconType: "bingo",
+        accentColor: "#06D6A0",
+        url: "https://YOUR-GITHUB-PAGES-LINK/vocabulary-bingo",
+        featured: true
+      },
+      {
+        id: "reading-challenge",
+        title: "Reading Challenge",
+        description: "Read short illustrated stories and race the clock to answer comprehension clues.",
+        category: "Phonics & Reading",
+        grades: ["Grade 4", "Grade 5", "Grade 6"],
+        thumbnail: "", // Optional: "assets/thumbnails/reading.png"
+        iconType: "reading",
+        accentColor: "#B388EB",
+        url: "https://YOUR-GITHUB-PAGES-LINK/reading-challenge",
+        featured: false
+      },
+      {
+        id: "sentence-builder",
+        title: "Sentence Builder",
+        description: "Drag and snap colorful word blocks together to build complete, grammatically super sentences!",
+        category: "Action & Arcade Games",
+        grades: ["Grade 3", "Grade 4", "Grade 5"],
+        thumbnail: "", // Optional: "assets/thumbnails/sentence.png"
+        iconType: "sentence",
+        accentColor: "#FFD166",
+        url: "https://YOUR-GITHUB-PAGES-LINK/sentence-builder",
+        featured: false
+      }
+    ];
+
+    /**
+     * ==========================================================================
+     * 2. BUILT-IN CARTOON SVG THUMBNAIL GENERATOR (ZERO BROKEN IMAGES)
+     * ==========================================================================
+     */
+    function getCartoonThumbnailSVG(type, bgColor) {
+      const illustrations = {
+        weather: `
+          <svg viewBox="0 0 320 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="180" fill="${bgColor || '#4CC9F0'}"/>
+            <circle cx="245" cy="52" r="28" fill="#FFD166" stroke="#1B2A4A" stroke-width="4"/>
+            <path d="M90 125C72 125 58 112 58 95C58 79 70 66 86 65C93 44 113 30 136 30C165 30 188 53 189 81C208 84 222 100 222 119C222 140 205 156 184 156H92C76 156 64 143 64 127H90Z" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="4"/>
+            <circle cx="122" cy="96" r="4.5" fill="#1B2A4A"/>
+            <circle cx="154" cy="96" r="4.5" fill="#1B2A4A"/>
+            <path d="M131 107C135 113 142 113 146 107" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>
+            <path d="M108 164L102 174M138 164L132 174M168 164L162 174" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>
+          </svg>`,
+        feelings: `
+          <svg viewBox="0 0 320 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="180" fill="${bgColor || '#FFD166'}"/>
+            <circle cx="110" cy="92" r="44" fill="#FF70A6" stroke="#1B2A4A" stroke-width="4"/>
+            <circle cx="96" cy="84" r="5" fill="#1B2A4A"/>
+            <circle cx="124" cy="84" r="5" fill="#1B2A4A"/>
+            <path d="M94 102C100 114 120 114 126 102" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="212" cy="92" r="44" fill="#06D6A0" stroke="#1B2A4A" stroke-width="4"/>
+            <path d="M194 84L202 80M230 84L222 80" stroke="#1B2A4A" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="212" cy="105" r="9" fill="#1B2A4A"/>
+          </svg>`,
+        decode: `
+          <svg viewBox="0 0 320 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="180" fill="${bgColor || '#FF70A6'}"/>
+            <rect x="85" y="42" width="150" height="96" rx="20" fill="#FFD166" stroke="#1B2A4A" stroke-width="4"/>
+            <circle cx="160" cy="82" r="14" fill="#1B2A4A"/>
+            <path d="M153 92L149 114H171L167 92Z" fill="#1B2A4A"/>
+            <rect x="52" y="26" width="42" height="42" rx="10" fill="#4CC9F0" stroke="#1B2A4A" stroke-width="3.5"/>
+            <text x="65" y="54" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1B2A4A">C</text>
+            <rect x="226" y="112" width="42" height="42" rx="10" fill="#06D6A0" stroke="#1B2A4A" stroke-width="3.5"/>
+            <text x="239" y="140" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1B2A4A">A</text>
+          </svg>`,
+        bingo: `
+          <svg viewBox="0 0 320 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="180" fill="${bgColor || '#06D6A0'}"/>
+            <rect x="85" y="24" width="150" height="132" rx="16" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="4"/>
+            <line x1="135" y1="24" x2="135" y2="156" stroke="#1B2A4A" stroke-width="3.5"/>
+            <line x1="185" y1="24" x2="185" y2="156" stroke="#1B2A4A" stroke-width="3.5"/>
+            <line x1="85" y1="68" x2="235" y2="68" stroke="#1B2A4A" stroke-width="3.5"/>
+            <line x1="85" y1="112" x2="235" y2="112" stroke="#1B2A4A" stroke-width="3.5"/>
+            <circle cx="110" cy="46" r="13" fill="#FF70A6"/>
+            <circle cx="160" cy="90" r="14" fill="#FFD166" stroke="#1B2A4A" stroke-width="3"/>
+            <circle cx="210" cy="134" r="13" fill="#4CC9F0"/>
+          </svg>`,
+        reading: `
+          <svg viewBox="0 0 320 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="180" fill="${bgColor || '#B388EB'}"/>
+            <rect x="75" y="38" width="170" height="106" rx="16" fill="#FFD166" stroke="#1B2A4A" stroke-width="4"/>
+            <rect x="88" y="30" width="72" height="104" rx="8" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="3.5"/>
+            <rect x="160" y="30" width="72" height="104" rx="8" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="3.5"/>
+            <path d="M102 56H144M102 74H144M102 92H132" stroke="#1B2A4A" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="196" cy="76" r="18" fill="#4CC9F0" stroke="#1B2A4A" stroke-width="3.5"/>
+          </svg>`,
+        sentence: `
+          <svg viewBox="0 0 320 180" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <rect width="320" height="180" fill="${bgColor || '#FFD166'}"/>
+            <rect x="44" y="42" width="106" height="44" rx="12" fill="#4CC9F0" stroke="#1B2A4A" stroke-width="4"/>
+            <text x="64" y="70" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#1B2A4A">The cat</text>
+            <rect x="164" y="42" width="112" height="44" rx="12" fill="#06D6A0" stroke="#1B2A4A" stroke-width="4"/>
+            <text x="184" y="70" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#1B2A4A">jumps</text>
+            <rect x="94" y="98" width="132" height="44" rx="12" fill="#FF70A6" stroke="#1B2A4A" stroke-width="4"/>
+            <text x="122" y="126" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#1B2A4A">high! ⭐</text>
+          </svg>`
+      };
+
+      return illustrations[type] || illustrations.weather;
+    }
+
+    /**
+     * ==========================================================================
+     * 3. APPLICATION STATE & LOCALSTORAGE HELPERS
+     * ==========================================================================
+     */
+    const STORAGE_KEYS = {
+      FAVORITES: "tep_favorites_v1",
+      RECENT: "tep_recent_v1"
+    };
+
+    let state = {
+      selectedCategory: "All",
+      selectedGrade: "All",
+      searchQuery: "",
+      favorites: JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVORITES) || "[]"),
+      recent: JSON.parse(localStorage.getItem(STORAGE_KEYS.RECENT) || "[]"),
+      activeGameId: null
+    };
+
+    function saveFavorites() {
+      localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(state.favorites));
+      updateLibraryBadges();
+    }
+
+    function saveRecent() {
+      localStorage.setItem(STORAGE_KEYS.RECENT, JSON.stringify(state.recent));
+      updateLibraryBadges();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toastBanner");
+      toast.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2400);
+    }
+
+    /**
+     * ==========================================================================
+     * 4. RENDER GAME CARDS (LIBRARY, FEATURED, MY LIBRARY)
+     * ==========================================================================
+     */
+    function createGameCardHTML(game, compact = false) {
+      const isFav = state.favorites.includes(game.id);
+      const gradeBadges = game.grades
+        .map(g => `<span class="px-2.5 py-0.5 rounded-lg bg-[#EFF8FF] border-2 border-[#1B2A4A]/20 text-xs font-extrabold text-[#1B2A4A]">${g}</span>`)
+        .join("");
+
+      const thumbnailBlock = game.thumbnail
+        ? `<img src="${game.thumbnail}" alt="${game.title}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+           <div class="hidden w-full h-full">${getCartoonThumbnailSVG(game.iconType, game.accentColor)}</div>`
+        : `<div class="w-full h-full">${getCartoonThumbnailSVG(game.iconType, game.accentColor)}</div>`;
+
+      return `
+        <article class="cartoon-card cartoon-card-hover overflow-hidden flex flex-col justify-between bg-white animate-pop">
+          <div>
+            <!-- Colorful Thumbnail Header -->
+            <div class="relative h-44 border-b-3 border-[#1B2A4A] overflow-hidden" style="border-bottom-width:3px;">
+              ${thumbnailBlock}
+
+              <!-- Category Pill Overlay -->
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 border-2 border-[#1B2A4A] font-fredoka font-semibold text-xs text-[#1B2A4A] shadow-[0_2px_0_#1B2A4A]">
+                ${game.category}
+              </span>
+
+              <!-- Favorite Heart Button -->
+              <button
+                type="button"
+                onclick="toggleFavorite('${game.id}')"
+                aria-label="Favorite ${game.title}"
+                class="fav-btn ${isFav ? 'is-fav' : 'bg-white'} absolute top-3 right-3 w-10 h-10 rounded-full border-2 border-[#1B2A4A] shadow-[0_3px_0_#1B2A4A] flex items-center justify-center cursor-pointer"
+                title="${isFav ? 'Remove from My Library' : 'Save to My Library'}"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="${isFav ? '#E11D48' : 'none'}" stroke="#1B2A4A" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5">
+              <div class="flex flex-wrap gap-1.5 mb-2.5">
+                ${gradeBadges}
+              </div>
+              <h3 class="text-2xl font-bold text-[#1B2A4A] mb-1.5">${game.title}</h3>
+              <p class="text-sm font-semibold text-[#334770] leading-relaxed ${compact ? 'line-clamp-2' : ''}">
+                ${game.description}
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer Action -->
+          <div class="px-5 pb-5 pt-1">
+            <button
+              type="button"
+              onclick="openGamePlayer('${game.id}')"
+              class="cartoon-btn bg-[#06D6A0] text-[#1B2A4A] w-full py-3 text-base sm:text-lg"
+            >
+              <span>▶</span> Play Game
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeaturedGames() {
+      const container = document.getElementById("featuredGamesGrid");
+      const featured = GAMES_DATABASE.filter(g => g.featured).slice(0, 3);
+      container.innerHTML = featured.map(game => createGameCardHTML(game, true)).join("");
+    }
+
+    function renderGameLibrary() {
+      const grid = document.getElementById("gamesGrid");
+      const emptyState = document.getElementById("emptyGamesState");
+      const resultsCount = document.getElementById("resultsCount");
+
+      const query = state.searchQuery.trim().toLowerCase();
+
+      const filtered = GAMES_DATABASE.filter(game => {
+        const matchesCategory = state.selectedCategory === "All" || game.category === state.selectedCategory;
+        const matchesGrade = state.selectedGrade === "All" || game.grades.includes(state.selectedGrade);
+        const matchesSearch =
+          !query ||
+          game.title.toLowerCase().includes(query) ||
+          game.description.toLowerCase().includes(query) ||
+          game.category.toLowerCase().includes(query) ||
+          game.grades.some(g => g.toLowerCase().includes(query));
+
+        return matchesCategory && matchesGrade && matchesSearch;
+      });
+
+      resultsCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "game" : "games"}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+      } else {
+        emptyState.classList.add("hidden");
+        grid.innerHTML = filtered.map(game => createGameCardHTML(game)).join("");
+      }
+    }
+
+    function renderMyLibrary() {
+      const favGrid = document.getElementById("favoritesGrid");
+      const emptyFav = document.getElementById("emptyFavoritesMsg");
+      const favGames = state.favorites
+        .map(id => GAMES_DATABASE.find(g => g.id === id))
+        .filter(Boolean);
+
+      if (favGames.length === 0) {
+        favGrid.innerHTML = "";
+        emptyFav.classList.remove("hidden");
+      } else {
+        emptyFav.classList.add("hidden");
+        favGrid.innerHTML = favGames.map(game => createGameCardHTML(game, true)).join("");
+      }
+
+      const recentGrid = document.getElementById("recentGrid");
+      const emptyRecent = document.getElementById("emptyRecentMsg");
+      const recentGames = state.recent
+        .map(id => GAMES_DATABASE.find(g => g.id === id))
+        .filter(Boolean);
+
+      if (recentGames.length === 0) {
+        recentGrid.innerHTML = "";
+        emptyRecent.classList.remove("hidden");
+      } else {
+        emptyRecent.classList.add("hidden");
+        recentGrid.innerHTML = recentGames.map(game => createGameCardHTML(game, true)).join("");
+      }
+
+      updateLibraryBadges();
+    }
+
+    function updateLibraryBadges() {
+      const favCount = state.favorites.length;
+      const recentCount = state.recent.length;
+      document.getElementById("navFavBadge").textContent = favCount;
+      document.getElementById("mobileFavBadge").textContent = favCount;
+      document.getElementById("favTabCount").textContent = favCount;
+      document.getElementById("recentTabCount").textContent = recentCount;
+    }
+
+    function refreshAllViews() {
+      renderFeaturedGames();
+      renderGameLibrary();
+      renderMyLibrary();
+      if (state.activeGameId) {
+        updateModalFavUI(state.activeGameId);
+      }
+    }
+
+    /**
+     * ==========================================================================
+     * 5. FAVORITES & RECENTLY PLAYED ACTIONS
+     * ==========================================================================
+     */
+    window.toggleFavorite = function(gameId) {
+      const idx = state.favorites.indexOf(gameId);
+      const game = GAMES_DATABASE.find(g => g.id === gameId);
+      if (idx === -1) {
+        state.favorites.unshift(gameId);
+        showToast(`💖 Added "${game ? game.title : 'Game'}" to My Library!`);
+      } else {
+        state.favorites.splice(idx, 1);
+        showToast(`Removed "${game ? game.title : 'Game'}" from My Library`);
+      }
+      saveFavorites();
+      refreshAllViews();
+    };
+
+    function trackRecentlyPlayed(gameId) {
+      state.recent = [gameId, ...state.recent.filter(id => id !== gameId)].slice(0, 6);
+      saveRecent();
+      renderMyLibrary();
+    }
+
+    /**
+     * ==========================================================================
+     * 6. EMBEDDED GAME PLAYER MODAL (IFRAME + FULLSCREEN + DEMO FALLBACK)
+     * ==========================================================================
+     */
+    const MINI_QUIZZES = {
+      "weather-fun": {
+        prompt: "What do you wear when it is rainy outside? 🌧️",
+        options: ["☂️ Raincoat & Boots", "🕶️ Sunglasses", "🧣 Winter Mittens", "🩱 Swimsuit"],
+        answer: 0
+      },
+      "feelings-game": {
+        prompt: "You just won a gold star in English class! How do you feel? ⭐",
+        options: ["😴 Sleepy", "😄 Excited & Happy", "😢 Sad", "😨 Scared"],
+        answer: 1
+      },
+      "decode-challenge": {
+        prompt: "Which word starts with the 'sh' sound? 🤫",
+        options: ["🐱 Cat", "🚢 Ship", "🐶 Dog", "🍎 Apple"],
+        answer: 1
+      },
+      "vocabulary-bingo": {
+        prompt: "BINGO Call: Find the animal that says 'Moo'! 🐄",
+        options: ["🐖 Pig", "🐄 Cow", "🦆 Duck", "🐎 Horse"],
+        answer: 1
+      },
+      "reading-challenge": {
+        prompt: "'Leo packed his backpack and walked to the bus stop.' Where is Leo going?",
+        options: ["🏫 School", "🏖️ The Beach", "🛏️ Bed", "🏥 Hospital"],
+        answer: 0
+      },
+      "sentence-builder": {
+        prompt: "Choose the correct sentence order:",
+        options: ["Likes apples she.", "She likes apples.", "Apples she likes.", "Likes she apples."],
+        answer: 1
+      }
+    };
+
+    function updateModalFavUI(gameId) {
+      const isFav = state.favorites.includes(gameId);
+      document.getElementById("modalFavIcon").textContent = isFav ? "❤️" : "🤍";
+    }
+
+    window.openGamePlayer = function(gameId) {
+      const game = GAMES_DATABASE.find(g => g.id === gameId);
+      if (!game) return;
+
+      state.activeGameId = gameId;
+      trackRecentlyPlayed(gameId);
+
+      const modal = document.getElementById("gamePlayerModal");
+      const iframe = document.getElementById("gameIframe");
+      const sandbox = document.getElementById("placeholderGameSandbox");
+
+      document.getElementById("modalGameTitle").textContent = game.title;
+      document.getElementById("modalGameMeta").textContent = `${game.category} • ${game.grades.join(", ")}`;
+      document.getElementById("modalNewTabBtn").href = game.url;
+      updateModalFavUI(gameId);
+
+      // Check if URL is still a placeholder or a live deployed URL
+      const isPlaceholder = !game.url || game.url.includes("YOUR-GITHUB-PAGES-LINK");
+
+      if (isPlaceholder) {
+        iframe.classList.add("hidden");
+        iframe.src = "about:blank";
+        sandbox.classList.remove("hidden");
+        document.getElementById("sandboxTitle").textContent = game.title;
+        loadMiniSandboxQuiz(game.id);
+      } else {
+        sandbox.classList.add("hidden");
+        iframe.classList.remove("hidden");
+        iframe.src = game.url;
+      }
+
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    };
+
+    function loadMiniSandboxQuiz(gameId) {
+      const quiz = MINI_QUIZZES[gameId] || MINI_QUIZZES["weather-fun"];
+      let score = 0;
+      const scoreEl = document.getElementById("miniQuizScore");
+      const promptEl = document.getElementById("miniQuizPrompt");
+      const optionsEl = document.getElementById("miniQuizOptions");
+
+      scoreEl.textContent = "Score: 0";
+      promptEl.textContent = quiz.prompt;
+      optionsEl.innerHTML = "";
+
+      quiz.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cartoon-btn bg-white px-3 py-2 text-sm text-left justify-start";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          if (idx === quiz.answer) {
+            btn.style.backgroundColor = "#06D6A0";
+            score += 10;
+            scoreEl.textContent = `Score: ${score} 🎉`;
+            showToast("🌟 Great job! Correct answer!");
+          } else {
+            btn.style.backgroundColor = "#FFE3EE";
+            showToast("Try again! You've got this!");
+          }
+        };
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function closeGamePlayer() {
+      const modal = document.getElementById("gamePlayerModal");
+      const iframe = document.getElementById("gameIframe");
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      iframe.src = "about:blank";
+      state.activeGameId = null;
+      modal.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    /**
+     * ==========================================================================
+     * 7. INTERACTIVE TEACHER TOOLS MODAL
+     * ==========================================================================
+     */
+    let timerInterval = null;
+
+    function openTeacherTool(toolKey) {
+      const modal = document.getElementById("teacherToolModal");
+      const title = document.getElementById("toolModalTitle");
+      const body = document.getElementById("toolModalBody");
+      clearInterval(timerInterval);
+
+      if (toolKey === "picker") {
+        title.textContent = "🎲 Random Name Picker";
+        body.innerHTML = `
+          <div class="space-y-4">
+            <label class="block font-bold text-sm text-[#334770]">Enter student names (comma or new line separated):</label>
+            <textarea id="pickerNamesInput" rows="3" class="w-full p-3 rounded-2xl border-3 border-[#1B2A4A] font-semibold" style="border-width:3px;">Emma, Liam, Olivia, Noah, Mia, Lucas, Sophia, Ethan</textarea>
+            <div id="pickedWinnerBox" class="p-6 rounded-2xl bg-[#FFD166] border-3 border-[#1B2A4A] text-center font-fredoka font-bold text-3xl text-[#1B2A4A]" style="border-width:3px;">
+              Ready to Spin! ✨
+            </div>
+            <button type="button" id="spinNameBtn" class="cartoon-btn bg-[#06D6A0] w-full py-3 text-lg">🎉 Pick a Student!</button>
+          </div>
+        `;
+        document.getElementById("spinNameBtn").onclick = () => {
+          const names = document.getElementById("pickerNamesInput").value
+            .split(/[\n,]+/)
+            .map(n => n.trim())
+            .filter(Boolean);
+          if (!names.length) return;
+          const winner = names[Math.floor(Math.random() * names.length)];
+          document.getElementById("pickedWinnerBox").textContent = `🌟 ${winner} 🌟`;
+        };
+      } else if (toolKey === "timer") {
+        title.textContent = "⏱️ Classroom Countdown Timer";
+        let seconds = 60;
+        body.innerHTML = `
+          <div class="text-center space-y-5">
+            <div id="timerDisplay" class="py-6 rounded-2xl bg-[#EFF8FF] border-3 border-[#1B2A4A] font-fredoka font-bold text-6xl text-[#1B2A4A]" style="border-width:3px;">01:00</div>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button type="button" class="preset-time cartoon-btn bg-white px-3.5 py-1.5 text-sm" data-sec="30">30s</button>
+              <button type="button" class="preset-time cartoon-btn bg-white px-3.5 py-1.5 text-sm" data-sec="60">1 Min</button>
+              <button type="button" class="preset-time cartoon-btn bg-white px-3.5 py-1.5 text-sm" data-sec="180">3 Mins</button>
+              <button type="button" class="preset-time cartoon-btn bg-white px-3.5 py-1.5 text-sm" data-sec="300">5 Mins</button>
+            </div>
+            <div class="flex justify-center gap-3">
+              <button type="button" id="startTimerBtn" class="cartoon-btn bg-[#06D6A0] px-6 py-2.5">▶ Start</button>
+              <button type="button" id="pauseTimerBtn" class="cartoon-btn bg-[#FFD166] px-6 py-2.5">⏸ Pause</button>
+            </div>
+          </div>
+        `;
+        const updateDisplay = () => {
+          const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+          const s = String(seconds % 60).padStart(2, "0");
+          document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+        };
+        body.querySelectorAll(".preset-time").forEach(btn => {
+          btn.onclick = () => {
+            clearInterval(timerInterval);
+            seconds = Number(btn.dataset.sec);
+            updateDisplay();
+          };
+        });
+        document.getElementById("startTimerBtn").onclick = () => {
+          clearInterval(timerInterval);
+          timerInterval = setInterval(() => {
+            if (seconds > 0) {
+              seconds--;
+              updateDisplay();
+            } else {
+              clearInterval(timerInterval);
+              document.getElementById("timerDisplay").textContent = "Time's Up! 🔔";
+            }
+          }, 1000);
+        };
+        document.getElementById("pauseTimerBtn").onclick = () => clearInterval(timerInterval);
+      } else if (toolKey === "scoreboard") {
+        title.textContent = "🏅 Classroom Team Scoreboard";
+        let scores = { A: 0, B: 0 };
+        body.innerHTML = `
+          <div class="grid grid-cols-2 gap-4 text-center">
+            <div class="p-4 rounded-2xl bg-[#FFF5F8] border-3 border-[#1B2A4A]" style="border-width:3px;">
+              <h4 class="font-fredoka font-bold text-xl mb-2">🦁 Team Lions</h4>
+              <div id="scoreA" class="font-fredoka font-bold text-5xl my-3">0</div>
+              <div class="flex justify-center gap-2">
+                <button type="button" id="minusA" class="cartoon-btn bg-white px-3 py-1">-1</button>
+                <button type="button" id="plusA" class="cartoon-btn bg-[#06D6A0] px-4 py-1">+1 ⭐</button>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#F0FAFF] border-3 border-[#1B2A4A]" style="border-width:3px;">
+              <h4 class="font-fredoka font-bold text-xl mb-2">🐯 Team Tigers</h4>
+              <div id="scoreB" class="font-fredoka font-bold text-5xl my-3">0</div>
+              <div class="flex justify-center gap-2">
+                <button type="button" id="minusB" class="cartoon-btn bg-white px-3 py-1">-1</button>
+                <button type="button" id="plusB" class="cartoon-btn bg-[#06D6A0] px-4 py-1">+1 ⭐</button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById("plusA").onclick = () => { scores.A++; document.getElementById("scoreA").textContent = scores.A; };
+        document.getElementById("minusA").onclick = () => { scores.A = Math.max(0, scores.A - 1); document.getElementById("scoreA").textContent = scores.A; };
+        document.getElementById("plusB").onclick = () => { scores.B++; document.getElementById("scoreB").textContent = scores.B; };
+        document.getElementById("minusB").onclick = () => { scores.B = Math.max(0, scores.B - 1); document.getElementById("scoreB").textContent = scores.B; };
+      } else if (toolKey === "groups") {
+        title.textContent = "👥 Random Group Generator";
+        body.innerHTML = `
+          <div class="space-y-4">
+            <textarea id="groupNamesInput" rows="3" class="w-full p-3 rounded-2xl border-3 border-[#1B2A4A] font-semibold" style="border-width:3px;">Emma, Liam, Olivia, Noah, Mia, Lucas, Sophia, Ethan</textarea>
+            <button type="button" id="makeGroupsBtn" class="cartoon-btn bg-[#FF70A6] w-full py-2.5">Shuffle into Pairs</button>
+            <div id="groupsOutput" class="grid grid-cols-2 gap-2.5 text-sm font-bold"></div>
+          </div>
+        `;
+        document.getElementById("makeGroupsBtn").onclick = () => {
+          const list = document.getElementById("groupNamesInput").value
+            .split(/[\n,]+/).map(s => s.trim()).filter(Boolean)
+            .sort(() => Math.random() - 0.5);
+          const out = document.getElementById("groupsOutput");
+          out.innerHTML = "";
+          for (let i = 0; i < list.length; i += 2) {
+            const pair = [list[i], list[i + 1]].filter(Boolean).join(" & ");
+            out.innerHTML += `<div class="p-3 rounded-xl bg-[#EFF8FF] border-2 border-[#1B2A4A]">Team ${Math.floor(i/2)+1}: ${pair}</div>`;
+          }
+        };
+      } else if (toolKey === "instructions") {
+        title.textContent = "📋 Visual Classroom Cues";
+        body.innerHTML = `
+          <div class="grid grid-cols-2 gap-3 text-center font-fredoka">
+            <div class="p-4 rounded-2xl bg-[#FFD166] border-3 border-[#1B2A4A]" style="border-width:3px;"><div class="text-3xl mb-1">👂</div>Listen Carefully</div>
+            <div class="p-4 rounded-2xl bg-[#06D6A0] border-3 border-[#1B2A4A]" style="border-width:3px;"><div class="text-3xl mb-1">🗣️</div>Speak in English</div>
+            <div class="p-4 rounded-2xl bg-[#4CC9F0] border-3 border-[#1B2A4A]" style="border-width:3px;"><div class="text-3xl mb-1">🤝</div>Pair &amp; Share</div>
+            <div class="p-4 rounded-2xl bg-[#FF70A6] border-3 border-[#1B2A4A]" style="border-width:3px;"><div class="text-3xl mb-1">✏️</div>Write in Notebook</div>
+          </div>
+        `;
+      }
+
+      modal.classList.remove("hidden");
+    }
+
+    /**
+     * ==========================================================================
+     * 8. EVENT LISTENERS & INITIALIZATION
+     * ==========================================================================
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("footerYear").textContent = new Date().getFullYear();
+
+      // Initial render
+      refreshAllViews();
+
+      // Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      mobileMenuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+      document.querySelectorAll(".mobile-nav-item").forEach(link => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+
+      // Top Category Cards -> Set Category Filter & Smooth Scroll to Games
+      document.querySelectorAll(".category-trigger").forEach(card => {
+        card.addEventListener("click", () => {
+          const cat = card.dataset.categoryCard;
+          state.selectedCategory = cat;
+          syncFilterPills();
+          renderGameLibrary();
+          document.getElementById("games").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // Category Filter Pills
+      document.querySelectorAll("#categoryFilters .pill-filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedCategory = btn.dataset.category;
+          syncFilterPills();
+          renderGameLibrary();
+        });
+      });
+
+      // Grade Filter Pills
+      document.querySelectorAll("#gradeFilters .pill-filter").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedGrade = btn.dataset.grade;
+          syncFilterPills();
+          renderGameLibrary();
+        });
+      });
+
+      function syncFilterPills() {
+        document.querySelectorAll("#categoryFilters .pill-filter").forEach(b => {
+          b.classList.toggle("active", b.dataset.category === state.selectedCategory);
+        });
+        document.querySelectorAll("#gradeFilters .pill-filter").forEach(b => {
+          b.classList.toggle("active", b.dataset.grade === state.selectedGrade);
+        });
+      }
+
+      // Search Input
+      const searchInput = document.getElementById("searchInput");
+      searchInput.addEventListener("input", e => {
+        state.searchQuery = e.target.value;
+        renderGameLibrary();
+      });
+
+      // Clear Filters
+      function resetAllFilters() {
+        state.selectedCategory = "All";
+        state.selectedGrade = "All";
+        state.searchQuery = "";
+        searchInput.value = "";
+        syncFilterPills();
+        renderGameLibrary();
+      }
+      document.getElementById("clearFiltersBtn").addEventListener("click", resetAllFilters);
+      document.getElementById("resetEmptyBtn").addEventListener("click", resetAllFilters);
+
+      // My Library Tabs
+      const tabFavorites = document.getElementById("tabFavorites");
+      const tabRecent = document.getElementById("tabRecent");
+      const favoritesPanel = document.getElementById("favoritesPanel");
+      const recentPanel = document.getElementById("recentPanel");
+
+      tabFavorites.addEventListener("click", () => {
+        tabFavorites.classList.replace("bg-white", "bg-[#FFD166]");
+        tabRecent.classList.replace("bg-[#FFD166]", "bg-white");
+        favoritesPanel.classList.remove("hidden");
+        recentPanel.classList.add("hidden");
+      });
+
+      tabRecent.addEventListener("click", () => {
+        tabRecent.classList.replace("bg-white", "bg-[#FFD166]");
+        tabFavorites.classList.replace("bg-[#FFD166]", "bg-white");
+        recentPanel.classList.remove("hidden");
+        favoritesPanel.classList.add("hidden");
+      });
+
+      document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+        state.recent = [];
+        saveRecent();
+        renderMyLibrary();
+        showToast("Cleared recently played history");
+      });
+
+      // Game Player Modal Controls
+      document.getElementById("closePlayerBtn").addEventListener("click", closeGamePlayer);
+      document.getElementById("modalFavBtn").addEventListener("click", () => {
+        if (state.activeGameId) toggleFavorite(state.activeGameId);
+      });
+      document.getElementById("modalFullscreenBtn").addEventListener("click", () => {
+        const container = document.getElementById("gamePlayerContainer");
+        if (!document.fullscreenElement) {
+          container.requestFullscreen().catch(() => {
+            showToast("Use the 'New Tab' button for fullscreen on this browser");
+          });
+        } else {
+          document.exitFullscreen();
+        }
+      });
+
+      // Teacher Tools Modal Controls
+      document.querySelectorAll(".open-tool-btn").forEach(btn => {
+        btn.addEventListener("click", () => openTeacherTool(btn.dataset.tool));
+      });
+      document.getElementById("closeToolModalBtn").addEventListener("click", () => {
+        clearInterval(timerInterval);
+        document.getElementById("teacherToolModal").classList.add("hidden");
+      });
+
+      // Close modals on Escape key
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          closeGamePlayer();
+          clearInterval(timerInterval);
+          document.getElementById("teacherToolModal").classList.add("hidden");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
